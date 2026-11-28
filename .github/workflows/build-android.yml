@@ -85,6 +85,10 @@ jobs:
           mkdir -p test-classes
           javac -d test-classes app/src/main/java/tw/sender/prototype/Policy.java tests/PolicyTest.java
           java -cp test-classes PolicyTest > policy-test-results.txt
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
       - name: Install Android SDK packages
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - name: Compile debug APK
